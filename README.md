@@ -1,183 +1,142 @@
-# 📊 Veri Görselleştirme Rehberi
+# 📊 Data Visualization Guide
 
-> Ham veriyi; yaşayan, nefes alan ve stratejik karar destek mekanizmalarına dönüştüren dört katmanlı veri bilimi çalışması.
+Four approaches to presenting data for decision-making: visual storytelling, interactive dashboards, live charts, and large-scale visualization.
 
----
+## Contents
 
-## 🗂️ İçindekiler
+- [Storytelling with Data](#1-storytelling-with-data)
+- [Interactive Dashboards](#2-interactive-dashboards)
+- [Real-Time Visualization](#3-real-time-visualization)
+- [Large-Scale Data Visualization](#4-large-scale-data-visualization)
 
-- [Storytelling with Data](#-1-storytelling-with-data)
-- [İnteraktif Dashboard](#-2-i̇nteraktif-dashboard)
-- [Gerçek Zamanlı Görselleştirme](#-3-gerçek-zamanlı-görselleştirme)
-- [Büyük Veri Görselleştirme](#-4-büyük-veri-görselleştirme)
+## 1. Storytelling with Data
 
----
+A visual should help the reader answer a question and act on the answer. Give each chart a clear message and use the visual evidence to support it.
 
-## 📖 1. Storytelling with Data
+| Element | Generic treatment | More informative treatment |
+| --- | --- | --- |
+| Title | Age distribution | Players under 25 score 67% of the goals |
+| Annotation | Pass completion rates | Pass completion drops from 78% to 61% after the 60th minute |
+| Color | Every bar has the same color | Highlight the relevant bar and use gray for the others |
 
-Veri hikaye anlatımı, rakamları insanların anlayabileceği ve harekete geçebileceği anlamlı bir anlatıya dönüştürme sanatıdır. Sadece "doğru grafik çizmek" değil, **"doğru mesajı iletmek"** üzerine kuruludur.
+### Four principles
 
-> 💡 **Temel İlke:** İzleyici verinizi görmez — hikayenizi duyar. Bu yüzden her görselleştirmenin bir sorusu, bir çatışması ve bir sonucu olmalıdır.
+1. **Data-to-ink ratio** — Remove unnecessary gridlines, decoration, and colors that do not encode information.
+2. **One focal point** — Use one accent color for the result that needs attention.
+3. **Lead with the finding** — State the takeaway in the title and show the evidence in the chart.
+4. **Question, finding, action** — Ask why the team is losing, show the drop in pass completion after 60 minutes, then explain how that evidence informs conditioning decisions.
 
-### Zayıf vs Güçlü Yaklaşım
+### Chart selection
 
-| Yaklaşım | ❌ Zayıf | ✅ Güçlü |
-|----------|---------|---------|
-| **Başlık** | "Yaş Dağılımı" | "25 Yaş Altı Oyuncular Golün %67'sini Atıyor" |
-| **Grafik Notu** | "Pas başarı oranları gösteriliyor" | "60. dakikadan sonra pas başarısı %78'den %61'e düşüyor" |
-| **Renk Kullanımı** | Tüm çubuklar aynı renk | Kritik çubuk kırmızı, diğerleri gri |
+| Chart | Use | Practical consideration |
+| --- | --- | --- |
+| Pie chart | Part-to-whole relationships | Switch to a bar chart for six or more slices |
+| Line chart | Trends and time series | Preserve the meaning of the x-axis order |
+| Scatter plot | Relationships between two variables | Use transparency when points overlap |
+| Heatmap | Matrix relationships and correlations | Use a color-accessible palette |
+| 3D chart | Data with a meaningful third spatial dimension | Prefer 2D for accurate comparisons of ordinary chart values |
 
-### 4 Temel İlke
+## 2. Interactive Dashboards
 
-**1. Veri-Mürekkep Oranı**
-Her piksel bir bilgi taşımalıdır. Gereksiz ızgara çizgilerini, süs öğelerini ve fazladan rengi kaldırın. Grafiğin hiçbir öğesi bilgi iletmiyorsa, o öğe gürültüdür.
+An interactive dashboard lets users investigate the data by changing filters. Start with the main question to avoid crowding a screen with charts.
 
-**2. Tek Vurgu Noktası**
-Dikkat çekilmek istenen tek öğeyi kırmızıyla işaretle, geri kalanı griyle bırak. İzleyicinin gözü doğrudan o noktaya gider. İki şeyi vurgulamak, hiçbirini vurgulamamaktır.
+| Layer | Purpose | Example |
+| --- | --- | --- |
+| Overview | Key values at a glance | Player count, average overall rating, and average pace |
+| Main chart | Comparison, trend, or pattern | Scatter plot or bar chart |
+| Detail | Inspect the filtered records | Sortable drill-down table |
 
-**3. Sonucu Başlığa Taşı**
-"Yaş Dağılımı" başlık değildir, etiket seviyesindedir. İzleyicinin sonucu kendisi bulmasını bekleme. Başlık zaten sonucu söylemeli, grafik onu kanıtlamalıdır.
+### Tool comparison
 
-**4. Hikaye Yapısı: Soru → Çatışma → Çözüm**
-"Takım bu sezon neden kazanamadı?" → "60. dakikadan sonra pas başarısı dramatik düşüyor" → "Kondisyon yatırımı gerekli." Her grafik bu üç aşamayı taşımalıdır.
+| Tool | Use | Strength | Trade-off |
+| --- | --- | --- | --- |
+| Streamlit | Rapid prototyping | Build a dashboard directly in Python | Less control over large production apps |
+| Plotly Dash | Production dashboards | React-based rendering and fine-grained callbacks | Steeper learning curve |
+| Power BI | Business analytics | Low-code visual workflow | Customization and licensing constraints |
+| Tableau | Data exploration | Drag-and-drop chart design | Licensing and Python integration overhead |
 
-### Grafik Türü Seçim Rehberi
+### Streamlit example
 
-| Grafik Türü | Ne Zaman Kullan | Kaçınma Kriteri |
-|-------------|----------------|-----------------|
-| **Pasta Grafik** | Parçanın bütüne oranı | 6+ dilim → bar grafiğe geç |
-| **Çizgi Grafik** | Zaman serisi, trend | Kategorik veriler için kullanma |
-| **Scatter Plot** | İki değişken arası ilişki | 1000+ nokta → alpha blending ekle |
-| **Heatmap** | Matris ilişkileri, korelasyon | Renk körü erişimi için dikkatli palet seç |
-| **3D Grafik** | Neredeyse hiçbir zaman | Perspektif değerleri bozar, 2D kullan |
-
----
-
-## 🎛️ 2. İnteraktif Dashboard
-
-Statik raporun evrimidir. Kullanıcı artık sadece okuyucu değil, **araştırmacıdır.** Bir filtre değiştirdiğinde veri ona anında cevap verir.
-
-> ⚠️ **Kritik Tasarım Hatası:** Tek ekrana 15 grafik sıkıştırmak. Bir dashboard'un tek soruyu mükemmel yanıtlaması, on soruyu yarım yanıtlamasından çok daha değerlidir.
-
-### Üç Katmanlı Tasarım
-
-```
-┌──────────────────────────────────────────────┐
-│  [KPI]  Toplam Oyuncu │ Ort. Overall │ Ort. Hız │  ← Tek bakışta durum
-├──────────────────────────────────────────────┤
-│                                              │
-│          [Ana Grafik — Scatter / Bar]        │  ← Trend ve örüntü
-│                                              │
-├──────────────────────────────────────────────┤
-│      [Drill-Down Tablo — Filtrelenmiş]       │  ← Ham veriye erişim
-└──────────────────────────────────────────────┘
-```
-
-### Araç Karşılaştırması
-
-| Araç | Kullanım Amacı | Güçlü Yön | Sınır |
-|------|---------------|-----------|-------|
-| **Streamlit** | Hızlı prototip | Birkaç satır Python = çalışan app | Üretim ölçeğinde kısıtlı |
-| **Plotly Dash** | Kurumsal üretim | React tabanlı, tam callback kontrolü | Öğrenme eğrisi dik |
-| **Power BI** | İş analitiği | Kod yazmadan görsel arayüz | Özelleştirme sınırlı, ücretli |
-| **Tableau** | Veri keşfi | Drag & drop, hızlı görsel | Pahalı, Python entegrasyonu zor |
-
-### Streamlit — Temel Yapı
+This fragment assumes that the app has already produced a filtered player DataFrame.
 
 ```python
 import streamlit as st
 import plotly.express as px
 
-# Sidebar filtreleri
-yas     = st.slider("Yaş Aralığı", 16, 45, (20, 28))
+# Sidebar filters
+age     = st.slider("Age range", 16, 45, (20, 28))
 overall = st.slider("Min. Overall", 60, 99, 75)
 
-# KPI kartları
+# KPI cards
 c1, c2, c3 = st.columns(3)
-c1.metric("Toplam Oyuncu", len(filtreli))
-c2.metric("Ort. Overall",  f"{filtreli['overall'].mean():.1f}")
-c3.metric("Ort. Hız",      f"{filtreli['pace'].mean():.1f}")
+c1.metric("Players", len(filtered))
+c2.metric("Mean overall",  f"{filtered['overall'].mean():.1f}")
+c3.metric("Mean pace",      f"{filtered['pace'].mean():.1f}")
 
-# Ana grafik + drill-down tablo
-st.plotly_chart(px.scatter(filtreli, x='pace', y='shooting'))
-st.dataframe(filtreli.sort_values('overall', ascending=False))
+# Main chart and drill-down table
+st.plotly_chart(px.scatter(filtered, x='pace', y='shooting'))
+st.dataframe(filtered.sort_values('overall', ascending=False))
 ```
 
----
+## 3. Real-Time Visualization
 
-## ⚡ 3. Gerçek Zamanlı Görselleştirme
+Live charts answer what is happening now. For example, a football analyst can monitor player positions while a match is still in progress.
 
-Geleneksel görselleştirme **"ne oldu?"** sorusunu yanıtlarken, gerçek zamanlı sistemler **"şu an ne oluyor?"** sorusunu yanıtlar. Teknik ekip kararını maç bitmeden verebilir.
+**Data path** — YOLOv8 detections → JSON coordinates → WebSocket → Streamlit `st.empty()` → live chart.
 
-### Sistem Mimarisi
+- **Data source** — Cameras, sensors, APIs, and IoT devices supply events. YOLOv8 can extract player coordinates from video frames.
+- **Transport** — A persistent, bidirectional WebSocket carries updates without opening a new connection for every message.
+- **Rendering** — Streamlit uses a placeholder created with `st.empty()` to update the figure in place.
 
-```
-YOLOv8  →  JSON Stream  →  WebSocket  →  st.empty()  →  Canlı Grafik
-(Kaynak)   (Koordinat)    (Transport)    (Render)       (Çıktı)
-```
+### WebSocket server at about 30 FPS
 
-### Üç Temel Bileşen
-
-**Veri Kaynağı**
-Sensörler, kameralar, API'lar, IoT cihazları. YOLOv8 ile video karelerinden oyuncu koordinatları milisaniyeler içinde çıkarılır.
-
-**Transport Katmanı — WebSocket**
-Kalıcı bağlantı, çift yönlü, düşük gecikme. HTTP'nin aksine her mesaj için yeni bağlantı açmaz; kanal sürekli açık kalır.
-
-**Render Katmanı — `st.empty()`**
-Streamlit'te bir placeholder tanımlanır ve gelen her veri paketiyle grafik yerinde yeniden çizilir. Sayfa yenilenmez.
-
-### WebSocket Sunucu — ~30 FPS
+This example assumes `positions_df` contains `track_id`, `x`, and `y`.
 
 ```python
 import asyncio, websockets, json
 
-async def canli_gonder(websocket):
-    for satir in koordinat_df.itertuples():
+async def stream_positions(websocket):
+    for row in positions_df.itertuples():
         await websocket.send(json.dumps({
-            'track_id': satir.track_id,
-            'x': satir.x,
-            'y': satir.y
+            'track_id': row.track_id,
+            'x': row.x,
+            'y': row.y
         }))
         await asyncio.sleep(0.033)   # 30 FPS
 
 async def main():
-    async with websockets.serve(canli_gonder, 'localhost', 8765):
+    async with websockets.serve(stream_positions, 'localhost', 8765):
         await asyncio.Future()
 
 asyncio.run(main())
 ```
 
-> ⚠️ **Gecikme Yönetimi:** Veri 100ms'de geliyorsa grafik 100ms'de güncellenmeli. Aksi halde **backpressure** birikir ve sistem çöker. Her kare yerine belirli aralıklarla güncelleme (throttling) üretim standardıdır.
+Throttle visual updates when rendering cannot keep up with incoming events. Keep a bounded position history, such as the last N frames, to control memory use.
 
-> ⚠️ **Bellek Sızıntısı:** Pozisyon geçmişi sürekli büyümemeli. Yalnızca son N kare tutulmalıdır. Sınırsız büyüyen listeler kaçınılmaz çökmelere yol açar.
+## 4. Large-Scale Data Visualization
 
----
+When millions of points overlap, individual marks can obscure the distribution. Choose an aggregation or rendering approach based on the amount of data and the visual task.
 
-## 🌐 4. Büyük Veri Görselleştirme
+| Data size | Method | Tool |
+| --- | --- | --- |
+| Below 100K | Draw points directly | Matplotlib or Plotly |
+| 100K–500K | Alpha blending | Matplotlib |
+| 500K–2M | Hexagonal aggregation | Matplotlib |
+| 2M–1B | Pixel-level aggregation | Datashader |
+| 1B+ | Lazy or out-of-core computation | Vaex |
+| Any scale | Columnar storage | Parquet |
 
-Milyonlarca nokta aynı grafikte çizildiğinde tüm noktalar üst üste biner, tek renkli bir lekeye dönüşür ve hiçbir bilgi iletilemez. Bu soruna **overplotting** denir.
+These ranges are illustrative and depend on the hardware, dataset, and plot.
 
-### Kademeli Çözüm Rehberi
-
-| Veri Boyutu | Yöntem | Araç | Nasıl Çalışır? |
-|-------------|--------|------|----------------|
-| < 100K | Doğrudan Çizim | Matplotlib / Plotly | Tüm noktalar çizilir, sorun yok |
-| 100K – 500K | Alpha Blending | Matplotlib | Saydamlık ile yoğunluk görünür hale gelir |
-| 500K – 2M | Hexbinning | Matplotlib | Altıgen hücre → nokta sayısı → renk yoğunluğu |
-| 2M – 1B | Datashader | Datashader | GPU destekli piksel düzeyinde render |
-| 1B+ | Lazy Evaluation | Vaex | RAM'e hiç yüklemeden işler |
-| Tüm Ölçekler | Parquet Formatı | Pandas / Vaex | CSV'den 5–10x daha hızlı okuma |
-
-### Alpha Blending
+### Alpha blending
 
 ```python
-# 100K – 500K nokta için
+# For 100K–500K points
 import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(12, 8))
 ax.scatter(df['x'], df['y'],
-           alpha=0.03,   # Çakışan bölgeler doğal olarak koyulaşır
+           alpha=0.03,   # Overlapping points appear darker
            s=1,
            color='#00BFFF')
 ax.set_facecolor('#0a0a2e')
@@ -187,67 +146,64 @@ plt.savefig('outputs/alpha_blend.png', dpi=150)
 ### Hexbinning
 
 ```python
-# 500K – 2M nokta için
+# For 500K–2M points
 fig, ax = plt.subplots(figsize=(12, 8))
 hb = ax.hexbin(df['x'], df['y'],
-               gridsize=40,       # Hücre sıklığı
-               cmap='YlOrRd',     # Sarı (az) → Kırmızı (çok)
+               gridsize=40,       # Bin resolution
+               cmap='YlOrRd',     # Yellow for low counts, red for high counts
                mincnt=1)
-plt.colorbar(hb, label='Yoğunluk')
+plt.colorbar(hb, label='Density')
 plt.savefig('outputs/hexbin.png', dpi=150)
 ```
 
-### Datashader — GPU Destekli
+### Datashader
 
 ```python
-# 2M – 1B nokta için
+# For 2M–1B points
 import datashader as ds
 import datashader.transfer_functions as tf
 from colorcet import fire
 
 cvs     = ds.Canvas(plot_width=1200, plot_height=800,
                     x_range=(0, 105), y_range=(0, 68))
-agregat = cvs.points(df, 'x', 'y', ds.count())
-gorsel  = tf.shade(agregat, cmap=fire, how='log')
-tf.set_background(gorsel, 'black').to_pil().save('outputs/density.png')
+aggregate = cvs.points(df, 'x', 'y', ds.count())
+image  = tf.shade(aggregate, cmap=fire, how='log')
+tf.set_background(image, 'black').to_pil().save('outputs/density.png')
 ```
 
-### Vaex — RAM Olmadan 4 Milyon Satır
+### Vaex
 
 ```python
-# 1B+ kayıt için
+# For 1B+ records
 import vaex
 
-df = vaex.open('data/match_events.parquet')  # RAM'e yüklemez
-print(f"Toplam kayıt: {len(df):,}")          # → 4.200.000
+df = vaex.open('data/match_events.parquet')  # Opens the dataset without reading it all into RAM
+print(f"Total records: {len(df):,}")          # → 4,200,000
 
-# Lazy evaluation — sonuç istenene kadar hesaplanmaz
-ozet = df[df.event_type == 'pass'].groupby('team_id', agg={
-    'pas_sayisi': vaex.agg.count(),
-    'basari':     vaex.agg.mean('pass_success')
+# Lazy evaluation — Compute results when requested
+summary = df[df.event_type == 'pass'].groupby('team_id', agg={
+    'pass_count': vaex.agg.count(),
+    'success_rate':     vaex.agg.mean('pass_success')
 })
-print(ozet.to_pandas_df())
+print(summary.to_pandas_df())
 ```
 
-### Format Karşılaştırması
+### File format comparison
 
-| Format | Okuma Hızı | Disk Boyutu | İnsan Okunabilir |
-|--------|-----------|-------------|------------------|
-| **CSV** | ~12 sn / 100MB | Büyük | ✅ Evet |
-| **Parquet** | ~1.2 sn / 100MB | %60–80 küçük | ❌ Hayır |
-| **Feather** | ~0.8 sn / 100MB | Orta | ❌ Hayır |
+| Format | Illustrative read time per 100 MB | Disk footprint | Human-readable |
+| --- | --- | --- | --- |
+| CSV | ~12 s | Large | Yes |
+| Parquet | ~1.2 s | 60–80% smaller in the example comparison | No |
+| Feather | ~0.8 s | Medium | No |
 
-> 💡 **Altın Kural:** Büyük veri projesine CSV ile başlamak, yarış yarım kala pit stop yapmak gibidir. İlk adımda CSV'yi Parquet'e dönüştür — geri kalan her adım 10x daha hızlı çalışır.
+These example timings vary with compression, hardware, and the data. Columnar Parquet can reduce loading time and disk use in analytical workloads.
 
----
+## Technology
 
-## 🛠️ Teknoloji Yığını
-
-| Katman | Araçlar |
-|--------|---------|
-| Veri İşleme | Pandas, NumPy, Vaex |
-| Statik Görsel | Matplotlib, Seaborn |
-| İnteraktif | Plotly, Streamlit, Dash |
-| Gerçek Zamanlı | YOLOv8, WebSocket, OpenCV |
-| Büyük Veri | Datashader, Parquet |
-
+| Layer | Tools |
+| --- | --- |
+| Data processing | pandas, NumPy, Vaex |
+| Static charts | Matplotlib, seaborn |
+| Interactive charts | Plotly, Streamlit, Dash |
+| Real-time charts | YOLOv8, WebSocket, OpenCV |
+| Large-scale data | Datashader, Parquet |
