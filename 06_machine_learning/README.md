@@ -6,7 +6,7 @@ Bu dizin, temel makine öğrenmesi algoritmalarının hem klasik (tablo) hem de 
 
 ## 📂 İçindekiler ve Modeller
 
-### 1. Karar Ağaçları (`01_karar_agaclari`)
+### 1. Karar Ağaçları (`01-decision-trees`)
 Karar Ağaçları (Decision Trees), veriyi belirli kurallara ve sorulara göre dallandırarak sınıflandırma yapan popüler bir algoritmadır.
 
 *   **Proje:** X-Ray/Röntgen görüntüleri üzerinden algoritmaya **COVID-19** teşhisi koydurma. (Görüntü İşleme + Makine Öğrenmesi)

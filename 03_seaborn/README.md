@@ -1,106 +1,68 @@
-# ⚽ FIFA 23 Veri Analizi: Seaborn ile İstatistiksel Görselleştirme
+# ⚽ FIFA 23 Statistical Visualization with Seaborn
 
-Bu proje, Python'un en güçlü veri görselleştirme kütüphanelerinden biri olan **Seaborn**'u kullanarak FIFA 23 veri seti üzerinde derinlemesine bir analiz sunar. Proje, temel grafiklerden ileri seviye pivot tablo görselleştirmelerine kadar geniş bir yelpazeyi kapsayan 5 ana aşamadan oluşmaktadır.
+This project uses Seaborn to explore FIFA 23 player data. It progresses from correlation and distribution plots to regression, categorical comparisons, pivot heatmaps, and clustering.
 
----
+## Correlation overview
 
-## 📊 Özet Görünüm: Korelasyon Haritası
-Futbolcu özellikleri arasındaki (Yaş, Top Kontrolü, Hız vb.) ilişkileri anlamak için kullanılan ana ısı haritamız:
+The heatmap shows how player attributes such as age, ball control, and pace are related.
 
-![Ana Korelasyon Haritası](outputs/gallery/01_correlation_heatmap.png)
+![Correlation heatmap](outputs/gallery/01_correlation_heatmap.png)
 
----
+## Project layout
 
-## 📂 Proje Yapısı ve Eğitim Akışı
+| Directory | Example | Purpose |
+| --- | --- | --- |
+| `data/` | `player_stats.csv` | Data for more than 19,000 players |
+| `01-correlation-analysis/` | `korelasyon_haritasi.py` | Correlation heatmap |
+| `02-basic-distributions/` | `dagilim_ve_frekans.py` | Scatter, joint, violin, and count plots |
+| `03-statistical-analysis/` | `regresyon_ve_matris_izgara.py` | Linear regression plots and pairwise relationships |
+| `04-categorical-analysis/` | `kategorik_kiyaslama_ve_trend.py` | Bar and point plots |
+| `05-advanced-techniques/` | `pivot_matris_ve_isaretleme.py` | Pivot heatmaps and annotations |
+| `outputs/gallery/` | — | Generated figures |
 
-Proje, öğrenme ve uygulama kolaylığı sağlamak amacıyla modüllere ayrılmıştır:
+## Gallery
 
-```text
-├── data/
-│   └── player_stats.csv            # 19.000+ Oyuncu Verisi
-├── 01_Korelasyon_Analizi/
-│   └── korelasyon_haritasi.py      # Temel Heatmap Analizi
-├── 02_Temel_Dagilimlar/
-│   └── dagilim_ve_frekans.py       # Scatter, Joint ve Violin Plotlar
-├── 03_Istatistiksel_Analiz/
-│   └── regresyon_ve_matris_izgara.py # Lmplot ve PairPlot Analizleri
-├── 04_Kategorik_Analiz/
-│   └── kategorik_kiyaslama_ve_trend.py # Bar ve Point Plotlar
-├── 05_Ileri_Teknikler/
-│   └── pivot_matris_ve_isaretleme.py # Pivot Heatmap ve Annotations
-└── outputs/gallery/                 # Üretilen Tüm Görseller
-```
+### Distribution and density
 
----
-
-## 🎨 Görsel Galeri
-
-### 1. Dağılım ve Yoğunluk Analizi
-Veri setindeki oyuncuların fiziksel ve teknik özelliklerinin dağılımını farklı açılardan inceliyoruz.
-
-| Scatter Plot (Yaş Grupları) | Joint Plot (Hexbin) |
-|:---:|:---:|
+| Scatter plot by age group | Hexbin joint plot |
+| :---: | :---: |
 | ![Scatter](outputs/gallery/02_scatter_age_hue.png) | ![Joint](outputs/gallery/03_joint_plot_hex.png) |
 
-| Violin Plot (Yetenek Dağılımı) | Count Plot (Yaş Frekansı) |
-|:---:|:---:|
+| Violin plot of skills | Count plot of age |
+| :---: | :---: |
 | ![Violin](outputs/gallery/04_violin_distribution.png) | ![Count](outputs/gallery/05_count_plot_age.png) |
 
----
+### Statistical relationships and regression
 
-### 2. İstatistiksel İlişkiler ve Regresyon
-Yetenekler arasındaki doğrusal ilişkileri ve veri setindeki tüm değişkenlerin birbiriyle olan etkileşimini regresyon modelleriyle gözlemliyoruz.
+| Linear regression | Kernel density estimate |
+| :---: | :---: |
+| ![Regression](outputs/gallery/06_regression_analysis.png) | ![Density](outputs/gallery/12_density_kde.png) |
 
-| Lmplot (Doğrusal Regresyon) | Yoğunluk Analizi (KDE) |
-|:---:|:---:|
-| ![Lmplot](outputs/gallery/06_regression_analysis.png) | ![Density](outputs/gallery/12_density_kde.png) |
+![Pair plot matrix](outputs/gallery/07_pair_plot_matrix.png)
 
-**Pair Plot: Değişken Matrisi**
-![Pair Plot](outputs/gallery/07_pair_plot_matrix.png)
+### Categorical comparisons
 
----
- 
-### 3. Kategorik Karşılaştırmalar
-Ülkeler ve yaş grupları bazında yetenek ortalamalarını ve değişim trendlerini analiz ediyoruz.
- 
-| Ülke Bazlı Yetenek (Bar) | Yetenek Değişim Trendi (Point) |
-|:---:|:---:|
-| ![Bar](outputs/gallery/09_bar_plot.png) | ![Point](outputs/gallery/10_point_plot.png) |
+| Average skills by country | Changes in skill ratings | Age group distributions |
+| :---: | :---: | :---: |
+| ![Bar plot](outputs/gallery/09_bar_plot.png) | ![Point plot](outputs/gallery/10_point_plot.png) | ![Facet grid](outputs/gallery/11_facet_grid.png) |
 
-| Yaş Grupları (FacetGrid) | Histogram Dağılımı |
-|:---:|:---:|
-| ![Facet](outputs/gallery/11_facet_grid.png) | ![Hist](outputs/gallery/11_facet_grid.png) |
+### Advanced analysis
 
----
+| Country and age pivot heatmap | Annotated point | Cluster map |
+| :---: | :---: | :---: |
+| ![Pivot heatmap](outputs/gallery/13_pivot_heatmap.png) | ![Annotation](outputs/gallery/14_annotation.png) | ![Cluster map](outputs/gallery/15_cluster_map.png) |
 
-### 4. İleri Seviye Veri Manipülasyonu
-Veriyi pivot tablolara dönüştürerek matris formunda ısı haritaları oluşturuyor ve spesifik veri noktalarını (örneğin en iyi oyuncuyu) işaretliyoruz.
+## Run an example
 
-| Pivot Heatmap (Ülke vs Yaş) | Özel İşaretleme (Annotation) |
-|:---:|:---:|
-| ![Pivot](outputs/gallery/13_pivot_heatmap.png) | ![Annot](outputs/gallery/14_annotation.png) |
+From the `03_seaborn/` directory:
 
-| Değişen Değişken Matrisi | Kümeleme Analizi (Cluster Map) |
-|:---:|:---:|
-| ![Pair Matrix](outputs/gallery/07_pair_plot_matrix.png) | ![Cluster](outputs/gallery/15_cluster_map.png) |
+```bash
+pip install pandas seaborn matplotlib numpy
+python 01-correlation-analysis/korelasyon_haritasi.py
+```
 
----
+## Findings
 
-## 🛠️ Kurulum
-
-1. Gerekli kütüphaneleri yükleyin:
-   ```bash
-   pip install pandas seaborn matplotlib numpy
-   ```
-2. Analizleri çalıştırmak için ilgili klasöre gidip scripti çalıştırın:
-   ```bash
-   python 01_Korelasyon_Analizi/korelasyon_haritasi.py
-   ```
-
-## 🔍 Temel Bulgular
-- **Teknik Uyum:** `ball_control` ve `dribbling` özellikleri arasında **0.95** gibi çok güçlü bir pozitif korelasyon vardır.
-- **Fiziksel Değişim:** Yaş ilerledikçe hız (`pace`) parametresinin negatif yönde etkilendiği `-0.31` korelasyon değeriyle doğrulanmıştır.
-- **Biyomekanik:** Boy arttıkça dribbling becerisinin hafif azaldığı gözlemlenmiştir.
-
----
-*Bu proje Seaborn kütüphanesinin gücünü ve estetiğini vurgulamak amacıyla hazırlanmıştır.*
+- `ball_control` and `dribbling` had a correlation of 0.95.
+- Age and `pace` had a correlation of −0.31.
+- Height was weakly negatively associated with dribbling.
